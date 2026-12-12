@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Данные — Личные финансы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <a class="brand" href="/">₽ Финансы</a>
+        <nav class="nav">
+          <a href="/" data-nav="dashboard">Обзор</a>
+          <a href="/pages/transactions.html" data-nav="transactions">Операции</a>
+          <a href="/pages/categories.html" data-nav="categories">Категории</a>
+          <a href="/pages/budgets.html" data-nav="budgets">Бюджет</a>
+          <a href="/pages/data.html" data-nav="data">Данные</a>
+        </nav>
+        <div class="user-menu">
+          <span id="user-label" class="user-label"></span>
+          <a href="#" class="nav-logout" id="btn-logout">Выйти</a>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <h1 class="page-title">Данные</h1>
+      <p class="page-lead">Бэкап в JSON и импорт операций из CSV</p>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Экспорт JSON</h2>
+          <p style="color: var(--text-muted); margin-top: 0">
+            Категории, операции и бюджеты в один файл для резервной копии.
+          </p>
+          <button type="button" class="btn" id="btn-export">Скачать backup.json</button>
+        </div>
+        <div class="card">
+          <h2>Импорт JSON</h2>
+          <p style="color: var(--text-muted); margin-top: 0">
+            <strong style="color: var(--danger)">Заменяет</strong> все текущие данные содержимым файла.
+          </p>
+          <div class="form-row">
+            <input type="file" id="import-json" accept="application/json,.json" />
+          </div>
+          <button type="button" class="btn" id="btn-import-json">Восстановить из JSON</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 1rem">
+        <h2>Импорт CSV</h2>
+        <p style="color: var(--text-muted); margin-top: 0">
+          Колонки: <code>дата;сумма;тип;категория;комментарий</code> (первая строка — заголовки). Разделитель
+          <code>;</code> или <code>,</code>. Тип: <code>доход</code> / <code>расход</code> или
+          <code>income</code> / <code>expense</code>. Категории должны уже существовать в приложении.
+        </p>
+        <div class="form-row">
+          <input type="file" id="import-csv" accept=".csv,text/csv" />
+        </div>
+        <button type="button" class="btn" id="btn-import-csv">Загрузить CSV</button>
+        <pre id="csv-result" class="import-log" hidden></pre>
+      </div>
+    </main>
+    <script type="module" src="/js/data.js"></script>
+  </body>
+</html>

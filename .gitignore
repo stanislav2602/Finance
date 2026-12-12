@@ -1,0 +1,41 @@
+# Секреты и локальная конфигурация
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Базы и данные приложения (локально / в Docker)
+backend/finance.db
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Фронтенд-сборки (если появятся)
+node_modules/
+dist/
+build/
+
+# Логи и ОС
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE и ассистенты
+.idea/
+.vscode/
+*.swp
+.cursor/
+.claude/

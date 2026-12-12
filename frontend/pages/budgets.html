@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Бюджет — Личные финансы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <a class="brand" href="/">₽ Финансы</a>
+        <nav class="nav">
+          <a href="/" data-nav="dashboard">Обзор</a>
+          <a href="/pages/transactions.html" data-nav="transactions">Операции</a>
+          <a href="/pages/categories.html" data-nav="categories">Категории</a>
+          <a href="/pages/budgets.html" data-nav="budgets">Бюджет</a>
+          <a href="/pages/data.html" data-nav="data">Данные</a>
+        </nav>
+        <div class="user-menu">
+          <span id="user-label" class="user-label"></span>
+          <a href="#" class="nav-logout" id="btn-logout">Выйти</a>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <h1 class="page-title">Бюджет на месяц</h1>
+      <p class="page-lead">Лимиты по категориям расходов в рублях</p>
+      <div class="card">
+        <form id="budget-form">
+          <div class="toolbar">
+            <label for="budget-month">Месяц</label>
+            <input type="month" id="budget-month" />
+          </div>
+          <div id="budget-fields"></div>
+          <button type="submit" class="btn">Сохранить бюджет</button>
+        </form>
+      </div>
+    </main>
+    <script type="module" src="/js/budgets.js"></script>
+  </body>
+</html>

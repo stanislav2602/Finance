@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Обзор — Личные финансы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <a class="brand" href="/">₽ Финансы</a>
+        <nav class="nav">
+          <a href="/" data-nav="dashboard">Обзор</a>
+          <a href="/pages/transactions.html" data-nav="transactions">Операции</a>
+          <a href="/pages/categories.html" data-nav="categories">Категории</a>
+          <a href="/pages/budgets.html" data-nav="budgets">Бюджет</a>
+          <a href="/pages/data.html" data-nav="data">Данные</a>
+        </nav>
+        <div class="user-menu">
+          <span id="user-label" class="user-label"></span>
+          <a href="#" class="nav-logout" id="btn-logout">Выйти</a>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <h1 class="page-title">Обзор</h1>
+      <p class="page-lead">Доходы, расходы и узкие места за месяц (в рублях)</p>
+      <div class="toolbar">
+        <label for="month-picker">Месяц</label>
+        <input type="month" id="month-picker" />
+      </div>
+      <div class="grid-4">
+        <div class="card stat stat--income">
+          <span class="stat__label">Доходы за месяц</span>
+          <span class="stat__value" id="sum-income">—</span>
+        </div>
+        <div class="card stat stat--expense">
+          <span class="stat__label">Расходы за месяц</span>
+          <span class="stat__value" id="sum-expense">—</span>
+        </div>
+        <div class="card stat">
+          <span class="stat__label">Остаток</span>
+          <span class="stat__value" id="sum-balance">—</span>
+        </div>
+        <div class="card stat stat--savings">
+          <span class="stat__label">Норма сбережений</span>
+          <span class="stat__value" id="sum-savings">—</span>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 1rem">
+        <div class="card">
+          <h2>Расходы по категориям</h2>
+          <p id="pie-empty" class="empty" hidden>Нет расходов за выбранный месяц</p>
+          <div class="chart-wrap">
+            <canvas id="chart-expenses"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Куда уходит больше всего</h2>
+          <div id="top-categories"></div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 1rem">
+        <div class="card">
+          <h2>Динамика за 6 месяцев</h2>
+          <div class="chart-wrap">
+            <canvas id="chart-trends"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Статус бюджета</h2>
+          <div id="budget-status"></div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>

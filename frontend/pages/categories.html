@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Категории — Личные финансы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <a class="brand" href="/">₽ Финансы</a>
+        <nav class="nav">
+          <a href="/" data-nav="dashboard">Обзор</a>
+          <a href="/pages/transactions.html" data-nav="transactions">Операции</a>
+          <a href="/pages/categories.html" data-nav="categories">Категории</a>
+          <a href="/pages/budgets.html" data-nav="budgets">Бюджет</a>
+          <a href="/pages/data.html" data-nav="data">Данные</a>
+        </nav>
+        <div class="user-menu">
+          <span id="user-label" class="user-label"></span>
+          <a href="#" class="nav-logout" id="btn-logout">Выйти</a>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <h1 class="page-title">Категории</h1>
+      <p class="page-lead">Группировка доходов и расходов</p>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Добавить категорию</h2>
+          <form id="cat-form">
+            <div class="form-row">
+              <label for="cat-name">Название</label>
+              <input id="cat-name" required maxlength="100" />
+            </div>
+            <div class="form-row">
+              <label for="cat-kind">Тип</label>
+              <select id="cat-kind">
+                <option value="expense">Расход</option>
+                <option value="income">Доход</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="cat-color">Цвет</label>
+              <input type="color" id="cat-color" value="#6366f1" />
+            </div>
+            <button type="submit" class="btn">Сохранить</button>
+          </form>
+        </div>
+        <div class="card table-wrap">
+          <h2>Список</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Название</th>
+                <th>Тип</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cat-table-body">
+              <tr><td colspan="3" class="empty">Загрузка…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <div class="modal-backdrop" id="cat-edit-modal">
+      <div class="modal">
+        <h3>Изменить категорию</h3>
+        <form id="edit-form">
+          <div class="form-row">
+            <label for="edit-name">Название</label>
+            <input id="edit-name" required maxlength="100" />
+          </div>
+          <p class="form-row">
+            <span class="stat__label">Тип</span>
+            <strong id="edit-kind-label"></strong>
+          </p>
+          <div class="form-row">
+            <label for="edit-color">Цвет</label>
+            <input type="color" id="edit-color" />
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn" id="edit-cancel">Отмена</button>
+            <button type="submit" class="btn">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script type="module" src="/js/categories.js"></script>
+  </body>
+</html>

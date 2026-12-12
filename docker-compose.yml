@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: finance
+      POSTGRES_PASSWORD: finance
+      POSTGRES_DB: finance
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finance -d finance"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+  finance:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8765:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://finance:finance@db:5432/finance
+      SECRET_KEY: local-dev-secret-change-in-production-32ch
+
+volumes:
+  pg_data:
