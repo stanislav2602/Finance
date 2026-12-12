@@ -22,3 +22,8 @@ docker compose up --build
 1. **Регистрация** — email и пароль от 8 символов.
 2. Добавляйте операции, настраивайте категории и бюджет.
 3. В **«Данные»** можно скачать бэкап или загрузить CSV/JSON.
+
+## Как выглядит
+![Регистрация](docs/screenshots/registration.png)
+![Вход](docs/screenshots/authorization.png)
+![Обзор](docs/screenshots/review.png)
