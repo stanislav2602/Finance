@@ -36,6 +36,7 @@ Thumbs.db
 # IDE и ассистенты
 .idea/
 .vscode/
+.cursorignore
 *.swp
 .cursor/
 .claude/
