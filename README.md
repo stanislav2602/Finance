@@ -8,7 +8,7 @@
 Нужен [Docker](https://docs.docker.com/get-docker/).
 
 ```bash
-git clone <url>
+git clone https://github.com/stanislav2602/Finance.git
 cd Finance
 docker compose up --build
 ```
